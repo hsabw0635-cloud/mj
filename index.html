@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="dns-prefetch" href="//images.unsplash.com">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فايبر لنك | FIBER LINK</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1f3a; --navy-2:#0e2a4d; --navy-3:#123a68;
+  --blue:#1f6feb; --cyan:#06b6d4; --cyan-light:#67e8f9;
+  --gold:#f5b301; --gold-light:#ffd166;
+  --white:#ffffff; --bg:#f4f7fb; --ink:#13263f;
+  --gray:#5b6b80; --gray-light:#e6ecf4;
+  --green:#22c55e; --red:#ef4444;
+  --shadow:0 12px 32px rgba(11,31,58,.10);
+  --shadow-sm:0 4px 14px rgba(11,31,58,.07);
+  --radius:20px; --radius-sm:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Tajawal',Tahoma,sans-serif}
+body{background:var(--bg);color:var(--ink);line-height:1.7;min-height:100vh;display:flex;flex-direction:column}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:linear-gradient(var(--blue),var(--cyan));border-radius:10px}
+
+/* ============ NAVBAR ============ */
+.navbar{background:rgba(11,31,58,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:.7rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;box-shadow:0 6px 24px rgba(0,0,0,.22);position:sticky;top:0;z-index:1000;border-bottom:1px solid rgba(103,232,249,.25)}
+.navbar::after{content:'';position:absolute;bottom:0;right:0;left:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),var(--blue),transparent)}
+.logo-container{display:flex;align-items:center;gap:.8rem}
+.logo-icon{width:52px;height:52px;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:#fff;box-shadow:0 6px 18px rgba(6,182,212,.4),inset 0 1px 0 rgba(255,255,255,.3)}
+.logo-text{display:flex;flex-direction:column;line-height:1.25}
+.logo-text .en{font-size:1.35rem;font-weight:900;letter-spacing:2px;color:#fff}
+.logo-text .en span{background:linear-gradient(90deg,var(--cyan-light),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.logo-text .ar{font-size:.85rem;color:var(--cyan-light);letter-spacing:1px;font-weight:500}
+.nav-links{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+.nav-links button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#e8f2fb;padding:.5rem 1.2rem;border-radius:40px;cursor:pointer;font-size:.9rem;font-weight:500;transition:.3s;display:flex;align-items:center;gap:.45rem;font-family:inherit}
+.nav-links button:hover{background:rgba(6,182,212,.18);border-color:var(--cyan);color:#fff;transform:translateY(-2px)}
+.nav-links button.active{background:linear-gradient(135deg,var(--blue),var(--cyan));border-color:transparent;color:#fff;font-weight:700;box-shadow:0 6px 16px rgba(6,182,212,.35)}
+
+.container{max-width:1300px;margin:0 auto;padding:2rem;flex:1;width:100%}
+.page{display:none;animation:fadeIn .45s ease}
+.page.active-page{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============ CARDS ============ */
+.card{background:#fff;border-radius:var(--radius);padding:2.2rem;box-shadow:var(--shadow-sm);margin-bottom:1.8rem;border:1px solid var(--gray-light)}
+.card-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.6rem;padding-bottom:1rem;border-bottom:1px solid var(--gray-light)}
+.card-header i{font-size:1.4rem;color:var(--blue);background:linear-gradient(135deg,rgba(31,111,235,.1),rgba(6,182,212,.12));padding:.65rem;border-radius:14px;width:52px;height:52px;display:flex;align-items:center;justify-content:center}
+.card-header h2{font-size:1.35rem;font-weight:800;color:var(--navy)}
+.card-header h2 small{font-size:.85rem;color:var(--gray);font-weight:400;display:block;margin-top:.1rem}
+
+/* ============ BUTTONS ============ */
+.btn{padding:.75rem 1.8rem;border-radius:40px;border:none;font-weight:700;font-size:.95rem;cursor:pointer;transition:.3s;display:inline-flex;align-items:center;gap:.5rem;justify-content:center;text-decoration:none;font-family:inherit}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;box-shadow:0 8px 20px rgba(31,111,235,.3)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(6,182,212,.4)}
+.btn-secondary{background:#fff;color:var(--blue);border:2px solid var(--gray-light)}
+.btn-secondary:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);box-shadow:0 8px 20px rgba(245,179,1,.3)}
+.btn-gold:hover{transform:translateY(-3px)}
+.btn-whatsapp{background:var(--green);color:#fff}
+.btn-whatsapp:hover{background:#16a34a;transform:translateY(-3px)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-danger:hover{background:#dc2626}
+.btn-success{background:var(--green);color:#fff}
+.btn-sm{padding:.4rem .9rem;font-size:.8rem}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+
+/* ============ HERO ============ */
+.hero{position:relative;display:flex;align-items:center;gap:2.5rem;flex-wrap:wrap;padding:3rem 2.5rem;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-3) 60%,#155e8a 100%);box-shadow:0 20px 50px rgba(11,31,58,.25);margin-bottom:1.8rem}
+.hero::before{content:'';position:absolute;top:-80px;left:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(6,182,212,.35),transparent 70%);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-100px;right:-60px;width:360px;height:360px;background:radial-gradient(circle,rgba(31,111,235,.3),transparent 70%);border-radius:50%}
+.hero-content{flex:1 1 380px;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);border:1px solid rgba(103,232,249,.35);color:var(--cyan-light);padding:.35rem 1rem;border-radius:40px;font-size:.8rem;font-weight:500;margin-bottom:1rem}
+.hero-content h1{font-size:2.5rem;font-weight:900;color:#fff;line-height:1.3;margin-bottom:.6rem}
+.hero-content h1 span{background:linear-gradient(90deg,var(--cyan-light),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-content p{color:#b8cadd;margin-bottom:1.6rem;font-size:1.05rem}
+.hero-content p strong{color:var(--cyan-light)}
+.hero-visual{flex:1 1 280px;text-align:center;position:relative;z-index:2}
+.globe-icon{font-size:9rem;color:var(--cyan);opacity:.55;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(6,182,212,.4))}
+@keyframes float{50%{transform:translateY(-18px)}}
+
+/* ============ SERVICES ============ */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.2rem;margin-top:1.4rem}
+.service-card{background:#fff;border:1px solid var(--gray-light);border-radius:var(--radius);padding:1.9rem 1rem;text-align:center;cursor:pointer;transition:.35s;display:flex;flex-direction:column;align-items:center;gap:.7rem;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;right:0;left:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:scaleX(0);transition:.35s;transform-origin:right}
+.service-card:hover::before{transform:scaleX(1)}
+.service-card:hover{border-color:rgba(6,182,212,.4);transform:translateY(-6px);box-shadow:var(--shadow)}
+.service-card i{font-size:1.8rem;color:#fff;background:linear-gradient(135deg,var(--blue),var(--cyan));width:68px;height:68px;border-radius:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(31,111,235,.3)}
+.service-card h3{font-size:1.05rem;font-weight:700;color:var(--navy)}
+.service-card p{font-size:.78rem;color:var(--gray)}
+.service-card.admin-card i{background:linear-gradient(135deg,var(--gold),var(--gold-light));box-shadow:0 8px 20px rgba(245,179,1,.35)}
+.service-card.admin-card::before{background:linear-gradient(90deg,var(--gold),var(--gold-light))}
+
+/* ============ PLANS ============ */
+.plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem;margin-top:1.4rem}
+.plan-card{background:#fff;border-radius:var(--radius);padding:1.9rem 1.4rem;box-shadow:var(--shadow-sm);border:1.5px solid var(--gray-light);transition:.3s;text-align:center;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.plan-card:hover{border-color:var(--cyan);transform:translateY(-8px);box-shadow:var(--shadow)}
+.plan-card.featured{border-color:var(--gold);background:linear-gradient(180deg,#fff,#fffaf0)}
+.plan-card .plan-icon{font-size:2.2rem;color:var(--blue);width:64px;height:64px;border-radius:50%;background:rgba(6,182,212,.1);display:flex;align-items:center;justify-content:center;margin:0 auto .6rem}
+.plan-card .plan-speed{font-size:2rem;font-weight:900;color:var(--cyan);margin:.2rem 0}
+.plan-card .plan-speed small{font-size:.9rem;color:var(--gray);font-weight:400}
+.plan-card .plan-price{font-size:1.5rem;font-weight:900;color:var(--navy);margin:.6rem 0}
+.plan-card .plan-price small{font-size:.8rem;color:var(--gray);font-weight:400}
+.plan-card ul{list-style:none;text-align:right;margin:1rem 0;flex:1;font-size:.85rem;color:var(--gray)}
+.plan-card ul li{padding:.3rem 0;display:flex;align-items:center;gap:.5rem}
+.plan-card ul li i{color:var(--green);font-size:.75rem}
+
+/* ============ FORMS ============ */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.form-group{display:flex;flex-direction:column;gap:.35rem}
+.form-group.full-width{grid-column:1/-1}
+.form-group label{font-weight:700;font-size:.85rem;color:var(--navy);display:flex;align-items:center;gap:.4rem}
+.form-group label i{color:var(--blue)}
+.form-group input,.form-group select,.form-group textarea{padding:.8rem 1rem;border:1.5px solid var(--gray-light);border-radius:var(--radius-sm);font-size:.95rem;transition:.25s;background:#fff;font-family:inherit;color:var(--ink)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(6,182,212,.12)}
+.form-group textarea{resize:vertical;min-height:80px}
+.form-actions{grid-column:1/-1;display:flex;gap:1rem;flex-wrap:wrap;margin-top:.5rem}
+.form-actions .btn{flex:1 1 180px}
+.alert{padding:.9rem 1.2rem;border-radius:var(--radius-sm);margin-bottom:1rem;font-size:.9rem;display:none}
+.alert.show{display:block}
+.alert-success{background:#dcfce7;color:#166534;border:1px solid #bbf7d0}
+.alert-danger{background:#fee2e2;color:#991b1b;border:1px solid #fecaca}
+.alert-info{background:#cffafe;color:#155e75;border:1px solid #a5f3fc}
+
+/* ============ SLIDER ============ */
+.slider-box{background:linear-gradient(135deg,#f0f6ff,#eefbfd);padding:1.8rem;border-radius:var(--radius);margin:1rem 0;border:1px solid rgba(6,182,212,.15)}
+.slider-box input[type=range]{width:100%;height:8px;border-radius:5px;background:linear-gradient(90deg,var(--cyan),var(--blue));outline:none;-webkit-appearance:none;cursor:pointer}
+.slider-box input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);border:5px solid var(--gold)}
+.slider-values{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-top:1rem;font-size:1.1rem;font-weight:800;color:var(--navy)}
+.slider-values .val{color:var(--blue);font-size:1.4rem}
+
+/* ============ DASHBOARDS ============ */
+.dashboard-grid{display:grid;grid-template-columns:260px 1fr;gap:1.5rem}
+.dashboard-sidebar{background:var(--navy);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);height:fit-content;position:sticky;top:96px}
+.user-info{text-align:center;padding-bottom:1.2rem;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:1.2rem}
+.avatar{width:70px;height:70px;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto .6rem;font-size:1.8rem;color:#fff;box-shadow:0 8px 20px rgba(6,182,212,.35)}
+.user-info h4{font-size:1.05rem;color:#fff;font-weight:800}
+.user-info p{font-size:.8rem;color:#9fb4cc}
+.menu{list-style:none;display:flex;flex-direction:column;gap:.3rem}
+.menu li button{width:100%;text-align:right;background:transparent;border:none;padding:.7rem 1rem;border-radius:var(--radius-sm);cursor:pointer;font-size:.9rem;color:#9fb4cc;transition:.25s;display:flex;align-items:center;gap:.7rem;font-family:inherit;font-weight:500}
+.menu li button:hover{background:rgba(255,255,255,.08);color:#fff}
+.menu li button.active{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;box-shadow:0 6px 14px rgba(6,182,212,.3)}
+.dashboard-content{background:#fff;border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow-sm);min-height:400px}
+.section{display:none}
+.section.active-section{display:block;animation:fadeIn .3s}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.1rem;margin-top:1rem}
+.stat-item{text-align:center;padding:1.3rem;background:linear-gradient(135deg,#f0f6ff,#eefbfd);border-radius:var(--radius-sm);border-bottom:3px solid var(--blue);transition:.3s;text-decoration:none}
+.stat-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm)}
+.stat-item i{font-size:1.6rem;color:var(--blue);margin-bottom:.3rem}
+.stat-item .number{font-size:1.5rem;font-weight:900;color:var(--navy)}
+.stat-item .label{font-size:.8rem;color:var(--gray)}
+.stat-item.warn{border-bottom-color:var(--gold)}
+.stat-item.danger{border-bottom-color:var(--red)}
+.stat-item.success{border-bottom-color:var(--green)}
+
+.table-wrapper{overflow-x:auto;margin-top:1rem;border-radius:var(--radius-sm);border:1px solid var(--gray-light)}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+table thead{background:var(--navy);color:#fff}
+table thead th{padding:.85rem .9rem;text-align:right;white-space:nowrap;font-weight:600}
+table tbody tr{border-bottom:1px solid var(--gray-light);transition:.2s}
+table tbody tr:hover{background:rgba(6,182,212,.05)}
+table tbody td{padding:.7rem .9rem;color:var(--ink)}
+.badge{display:inline-block;padding:.2rem .7rem;border-radius:20px;font-size:.72rem;font-weight:600}
+.badge-success{background:#dcfce7;color:#166534}
+.badge-warning{background:#fef3c7;color:#92400e}
+.badge-danger{background:#fee2e2;color:#991b1b}
+.badge-info{background:#cffafe;color:#155e75}
+
+/* ============ LOGIN ============ */
+.login-box{max-width:430px;margin:2rem auto}
+.login-box .card{border-top:4px solid var(--cyan)}
+.login-logo{text-align:center;margin-bottom:1.5rem}
+.login-logo .logo-icon{width:80px;height:80px;font-size:2.2rem;margin:0 auto .8rem;border-radius:22px}
+.login-box h2{font-weight:900}
+
+/* ============ FOOTER ============ */
+.footer{background:linear-gradient(135deg,var(--navy),#061426);color:#fff;padding:2.5rem 2rem 1.5rem;margin-top:auto;position:relative}
+.footer::before{content:'';position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,transparent,var(--cyan),var(--blue),transparent)}
+.footer-content{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}
+.footer-brand h3{font-size:1.3rem;color:#fff;font-weight:900;margin-bottom:.5rem}
+.footer-brand h3 span{color:var(--cyan)}
+.footer-brand p,.footer-contact p{font-size:.85rem;color:#8ea4bf;line-height:1.8}
+.footer-links h4,.footer-contact h4{font-size:1rem;color:var(--cyan-light);margin-bottom:.8rem;font-weight:700}
+.footer-links ul{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.footer-links ul li a{color:#8ea4bf;text-decoration:none;font-size:.85rem;cursor:pointer;transition:.2s}
+.footer-links ul li a:hover{color:var(--cyan-light);padding-right:4px}
+.footer-contact p{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem}
+.footer-contact p i{color:var(--cyan);width:18px}
+.footer-contact p a{color:var(--cyan-light);text-decoration:none;direction:ltr}
+.footer-bottom{max-width:1300px;margin:1.8rem auto 0;padding-top:1rem;border-top:1px solid rgba(255,255,255,.08);text-align:center;font-size:.8rem;color:#6b829e}
+.footer-bottom span{color:var(--cyan-light)}
+
+/* ============ WHATSAPP FLOAT ============ */
+.whatsapp-float{position:fixed;bottom:24px;left:24px;z-index:999;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;box-shadow:0 8px 26px rgba(0,0,0,.3);transition:.25s;text-decoration:none;border:3px solid #fff;background:var(--green)}
+.whatsapp-float:hover{transform:scale(1.1) rotate(6deg)}
+
+.text-center{text-align:center}
+.mt-1{margin-top:.5rem}.mt-2{margin-top:1rem}.mt-3{margin-top:1.5rem}
+.mb-1{margin-bottom:.5rem}.mb-2{margin-bottom:1rem}.mb-3{margin-bottom:1.5rem}
+.w-100{width:100%}.d-flex{display:flex}.gap-1{gap:.5rem}.gap-2{gap:1rem}
+.flex-wrap{flex-wrap:wrap}.align-center{align-items:center}.justify-between{justify-content:space-between}
+
+@media(max-width:992px){
+  .dashboard-grid{grid-template-columns:1fr}
+  .dashboard-sidebar{position:static;display:flex;flex-wrap:wrap;gap:1rem}
+  .user-info{border-bottom:none;margin-bottom:0;padding-bottom:0;flex:1;min-width:180px}
+  .menu{flex-direction:row;flex-wrap:wrap;flex:1}
+  .menu li button{padding:.5rem .8rem;font-size:.8rem}
+  .menu li button i{margin-left:0}
+}
+@media(max-width:768px){
+  .navbar{padding:.6rem 1rem;flex-direction:column;align-items:stretch}
+  .logo-container,.nav-links{justify-content:center}
+  .container{padding:1rem}
+  .hero{padding:2rem 1.2rem}
+  .hero-content h1{font-size:1.8rem}
+  .globe-icon{font-size:6rem}
+  .form-grid{grid-template-columns:1fr}
+  .card{padding:1.3rem}
+  .footer-content{grid-template-columns:1fr;text-align:center}
+  .footer-contact p{justify-content:center}
+  .whatsapp-float{width:50px;height:50px;font-size:1.5rem;bottom:16px;left:16px}
+}
+
+/* ============ REFINED UI LAYER ============ */
+:root{
+  --bg:#f3f6fb;
+  --navy:#101f38;
+  --navy-2:#172f52;
+  --blue:#2563eb;
+  --cyan:#0891b2;
+  --gray:#64748b;
+  --gray-light:#e8edf5;
+  --shadow:0 18px 45px rgba(15,35,65,.10);
+  --shadow-sm:0 8px 24px rgba(15,35,65,.065);
+  --radius:22px;
+}
+body{
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(8,145,178,.07),transparent 34%),
+    radial-gradient(ellipse at 92% 16%,rgba(37,99,235,.06),transparent 30%),
+    var(--bg);
+}
+.navbar{padding: .85rem clamp(1rem,4vw,3.2rem)}
+.logo-icon{border-radius:17px}
+.nav-links button{padding:.62rem 1.25rem}
+.container{max-width:1360px;padding:clamp(1rem,3vw,2.4rem)}
+.hero{
+  min-height:310px;
+  padding:clamp(2rem,5vw,4rem);
+  border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(125deg,#0b1f3a 0%,#123b68 58%,#087e9e 100%);
+}
+.hero-content h1{letter-spacing:-.5px}
+.hero-badge{backdrop-filter:blur(8px)}
+.card,.dashboard-content{
+  border:1px solid rgba(226,232,240,.9);
+  box-shadow:var(--shadow-sm);
+}
+.card{padding:clamp(1.25rem,3vw,2.35rem)}
+.card-header{margin-bottom:1.8rem}
+.card-header i{border-radius:16px}
+.service-card,.plan-card{
+  border-radius:22px;
+  box-shadow:0 6px 20px rgba(15,35,65,.045);
+}
+.service-card{padding:2rem 1.2rem;min-height:205px}
+.service-card:hover,.plan-card:hover{transform:translateY(-5px)}
+.service-card i{border-radius:22px}
+.plan-card{padding:2rem 1.5rem}
+.plan-card.featured{box-shadow:0 12px 30px rgba(245,179,1,.10)}
+.btn{min-height:44px;letter-spacing:.1px}
+.btn-primary{background:linear-gradient(120deg,#2563eb,#0891b2)}
+.form-group input,.form-group select,.form-group textarea{
+  min-height:47px;border-radius:13px;
+}
+.form-group textarea{min-height:100px}
+.dashboard-sidebar{
+  background:linear-gradient(160deg,#101f38,#173b65);
+  border:1px solid rgba(255,255,255,.08);
+}
+.dashboard-content{padding:clamp(1.2rem,3vw,2.2rem)}
+.stat-item{
+  border:1px solid #e8edf5;
+  border-bottom:3px solid var(--blue);
+  border-radius:17px;
+}
+.table-wrapper{box-shadow:0 4px 14px rgba(15,35,65,.035)}
+table tbody td{vertical-align:middle}
+table tbody tr:last-child{border-bottom:0}
+.badge{padding:.3rem .75rem}
+.footer{padding-top:3rem}
+.whatsapp-float{box-shadow:0 10px 28px rgba(34,197,94,.32)}
+::selection{background:rgba(8,145,178,.2);color:var(--navy)}
+@media(max-width:768px){
+  .navbar{gap:.8rem}
+  .logo-container{justify-content:center}
+  .nav-links{gap:.4rem}
+  .nav-links button{justify-content:center;flex:1 1 auto}
+  .hero{min-height:unset;text-align:center}
+  .hero-content{flex-basis:100%}
+  .hero-visual{display:none}
+  .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+  .service-card{min-height:175px;padding:1.3rem .7rem}
+  .service-card i{width:58px;height:58px;font-size:1.5rem}
+  .dashboard-sidebar{padding:1rem}
+  .dashboard-content{min-width:0}
+}
+@media(max-width:420px){
+  .services-grid{grid-template-columns:1fr 1fr}
+  .service-card h3{font-size:.95rem}
+  .service-card p{font-size:.72rem}
+}
+
+
+
+/* ===== ELEGANT PREMIUM THEME ===== */
+:root{
+  --navy:#142a36; --navy-2:#1b3945; --navy-3:#285565;
+  --blue:#087f8c; --cyan:#20b8a6; --cyan-light:#a7f3df;
+  --gold:#d6a84f; --gold-light:#f1d79a;
+  --white:#fff; --bg:#f5f7f6; --ink:#1d3037;
+  --gray:#687a7e; --gray-light:#e5ece9;
+  --green:#15966d; --red:#d9535d;
+  --shadow:0 18px 48px rgba(20,42,54,.12);
+  --shadow-sm:0 7px 24px rgba(20,42,54,.07);
+  --radius:22px; --radius-sm:14px;
+}
+body{
+  background:
+    radial-gradient(ellipse at 8% 4%,rgba(32,184,166,.08),transparent 30%),
+    radial-gradient(ellipse at 92% 30%,rgba(8,127,140,.055),transparent 28%),
+    #f5f7f6;
+  color:#1d3037;
+}
+.navbar{
+  background:rgba(17,39,48,.96);
+  border-bottom:1px solid rgba(167,243,223,.18);
+  box-shadow:0 8px 28px rgba(15,35,43,.18);
+  padding:.85rem clamp(1rem,3vw,2.6rem);
+}
+.navbar::after{height:2px;background:linear-gradient(90deg,transparent,#20b8a6,#d6a84f,transparent)}
+.logo-icon{
+  background:linear-gradient(145deg,#20b8a6,#087f8c);
+  border-radius:17px;
+  box-shadow:0 8px 22px rgba(32,184,166,.25);
+}
+.logo-text .en span{
+  background:linear-gradient(90deg,#a7f3df,#20b8a6);
+  -webkit-background-clip:text;background-clip:text;
+}
+.nav-links button{
+  background:rgba(255,255,255,.045);
+  border-color:rgba(255,255,255,.10);
+  border-radius:13px;
+  padding:.62rem 1rem;
+}
+.nav-links button:hover{background:rgba(32,184,166,.14);border-color:#20b8a6}
+.nav-links button.active{
+  background:linear-gradient(135deg,#087f8c,#20b8a6);
+  box-shadow:0 7px 18px rgba(32,184,166,.22);
+}
+.container{max-width:1360px;padding:clamp(1rem,3vw,2.5rem)}
+.card,.plan-card,.service-card{
+  border:1px solid rgba(215,228,222,.95);
+  box-shadow:0 8px 28px rgba(20,42,54,.055);
+}
+.card{
+  border-radius:24px;
+  padding:clamp(1.2rem,3vw,2.35rem);
+  background:rgba(255,255,255,.94);
+}
+.card-header{border-bottom-color:#e8efec}
+.card-header i{
+  color:#087f8c;
+  background:linear-gradient(145deg,#e4f7f1,#edf7f7);
+  border-radius:17px;
+}
+.card-header h2{color:#173541}
+.btn{border-radius:13px;letter-spacing:.1px}
+.btn-primary{
+  background:linear-gradient(135deg,#087f8c,#20b8a6);
+  box-shadow:0 8px 18px rgba(8,127,140,.2);
+}
+.btn-primary:hover{box-shadow:0 12px 26px rgba(8,127,140,.28)}
+.btn-secondary{border-radius:13px;border-color:#dce8e3;color:#087f8c}
+.btn-secondary:hover{background:#173541;border-color:#173541}
+.btn-gold{background:linear-gradient(135deg,#d6a84f,#f1d79a);color:#26363a}
+.hero{
+  border-radius:30px;
+  padding:clamp(2rem,5vw,4rem);
+  background:
+    radial-gradient(circle at 82% 20%,rgba(32,184,166,.22),transparent 30%),
+    linear-gradient(125deg,#142a36 0%,#1b3945 58%,#087f8c 100%);
+  box-shadow:0 24px 55px rgba(20,42,54,.19);
+}
+.hero::before{background:radial-gradient(circle,rgba(32,184,166,.25),transparent 70%)}
+.hero::after{background:radial-gradient(circle,rgba(214,168,79,.15),transparent 70%)}
+.hero-badge{
+  background:rgba(167,243,223,.09);
+  border-color:rgba(167,243,223,.3);
+  color:#a7f3df;
+  border-radius:12px;
+}
+.hero-content h1{letter-spacing:-.6px}
+.hero-content h1 span{
+  background:linear-gradient(90deg,#a7f3df,#20b8a6);
+  -webkit-background-clip:text;background-clip:text;
+}
+.globe-icon{color:#7ce0cc;opacity:.7}
+.service-card{
+  border-radius:21px;
+  padding:1.8rem 1.1rem;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.service-card::before{background:linear-gradient(90deg,#087f8c,#20b8a6)}
+.service-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(32,184,166,.5);
+  box-shadow:0 16px 34px rgba(20,42,54,.11);
+}
+.service-card i{
+  background:linear-gradient(145deg,#087f8c,#20b8a6);
+  border-radius:21px;
+  box-shadow:0 9px 20px rgba(8,127,140,.2);
+}
+.service-card h3{color:#173541}
+.plan-card{
+  border-radius:23px;
+  padding:2rem 1.5rem;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.plan-card:hover{border-color:#20b8a6;transform:translateY(-5px)}
+.plan-card.featured{
+  border-color:#d6a84f;
+  background:linear-gradient(180deg,#fff,#fffcf4);
+}
+.plan-card .plan-icon{
+  color:#087f8c;
+  background:linear-gradient(145deg,#e5f8f2,#eaf5f5);
+}
+.plan-card .plan-speed{color:#087f8c}
+input,select,textarea{
+  border-radius:12px !important;
+  border-color:#dce7e2 !important;
+  background:#fbfdfc !important;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none !important;
+  border-color:#20b8a6 !important;
+  box-shadow:0 0 0 3px rgba(32,184,166,.12) !important;
+}
+table{border-radius:14px;overflow:hidden}
+th{background:#edf6f2 !important;color:#173541}
+tr:hover td{background:#f7fbf9}
+footer{
+  background:#142a36 !important;
+  color:#d5e5df !important;
+  border-top:2px solid rgba(32,184,166,.45);
+}
+@media(max-width:760px){
+  .navbar{padding:.75rem 1rem;justify-content:center}
+  .logo-container{width:100%;justify-content:center}
+  .nav-links{width:100%;justify-content:center;gap:.4rem}
+  .nav-links button{font-size:.82rem;padding:.55rem .8rem}
+  .hero{border-radius:22px;padding:2rem 1.25rem;text-align:center}
+  .hero-content{flex-basis:100%}
+  .hero-content h1{font-size:clamp(1.8rem,7vw,2.4rem)}
+  .hero-visual{flex-basis:100%}
+  .globe-icon{font-size:6rem}
+  .container{padding:1rem}
+  .card{border-radius:19px}
+}
+
+/* ===== REAL PHOTOGRAPHY ===== */
+.hero-photo{
+  flex:1 1 320px;
+  position:relative;
+  z-index:2;
+  min-height:270px;
+  max-width:480px;
+  margin-inline:auto;
+  border-radius:26px;
+  overflow:hidden;
+  box-shadow:0 22px 48px rgba(0,0,0,.28);
+  border:1px solid rgba(255,255,255,.25);
+}
+.hero-photo img{
+  display:block;width:100%;height:310px;object-fit:cover;
+  filter:saturate(1.08);
+}
+.photo-tag{
+  position:absolute;right:14px;bottom:14px;
+  padding:10px 16px;border-radius:13px;
+  color:#fff;background:rgba(13,36,49,.82);
+  backdrop-filter:blur(10px);font-weight:700;
+  border:1px solid rgba(255,255,255,.22);
+}
+.real-photos{margin:28px 0 32px}
+.photos-heading{
+  display:flex;align-items:end;justify-content:space-between;
+  gap:16px;margin-bottom:16px;flex-wrap:wrap
+}
+.photos-heading span{color:var(--cyan);font-weight:800;font-size:.88rem}
+.photos-heading h2{color:var(--navy);font-size:1.45rem;font-weight:900}
+.photos-heading p{color:var(--gray);font-size:.9rem}
+.photos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.photo-card{
+  margin:0;position:relative;overflow:hidden;border-radius:20px;
+  background:#142a36;min-height:220px;box-shadow:var(--shadow-sm);
+  border:1px solid rgba(255,255,255,.6)
+}
+.photo-card img{
+  width:100%;height:250px;display:block;object-fit:cover;
+  transition:transform .55s ease;opacity:.94
+}
+.photo-card:hover img{transform:scale(1.06);opacity:1}
+.photo-card figcaption{
+  position:absolute;right:0;left:0;bottom:0;padding:34px 18px 16px;
+  display:flex;flex-direction:column;gap:3px;color:#fff;
+  background:linear-gradient(transparent,rgba(8,24,34,.9))
+}
+.photo-card figcaption strong{font-size:1.05rem}
+.photo-card figcaption span{font-size:.82rem;color:#d5e8e8}
+.photo-credit{font-size:.72rem;color:var(--gray);margin-top:9px}
+.photo-credit a{color:var(--blue);text-decoration:underline}
+@media(max-width:760px){
+  .hero-photo{flex-basis:100%;width:100%;max-width:100%;min-height:210px}
+  .hero-photo img{height:230px}
+  .photos-grid{grid-template-columns:1fr;gap:12px}
+  .photo-card img{height:220px}
+  .photos-heading{align-items:start}
+}
+
+/* Faster image rendering and stable image frames */
+.hero-photo,.photo-card{background:#e7efed}
+.hero-photo img,.photo-card img{content-visibility:auto}
+.hero-photo img{object-fit:cover}
+.photo-card img{background:linear-gradient(120deg,#e5eeea,#f6f8f7)}
+
+/* إخفاء شارات وشعارات Firebase */
+#firebase-badge,.firebase-badge,.firebase-logo,.firebase-branding,.firebase-hosting-badge,.made-with-firebase,a[aria-label*="Firebase"],a[title*="Firebase"],a[href*="firebase.google.com"][class*="badge"],a[href*="firebase.google.com"][class*="logo"]{
+  display:none !important;visibility:hidden !important;opacity:0 !important;pointer-events:none !important;
+}
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo-container">
+    <div class="logo-icon"><i class="fas fa-wifi"></i></div>
+    <div class="logo-text">
+      <div class="en">FIBER<span>LINK</span></div>
+      <div class="ar">فايبر لنك</div>
+    </div>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <button data-page="home" class="active"><i class="fas fa-home"></i> الرئيسية</button>
+    <button data-page="contact"><i class="fas fa-headset"></i> اتصل بنا</button>
+    <button data-page="login" id="btnLogin"><i class="fas fa-user-lock"></i> تسجيل الدخول</button>
+    <button onclick="logout()" id="btnLogout" style="display:none;background:rgba(239,68,68,.85);border-color:transparent"><i class="fas fa-sign-out-alt"></i> خروج</button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <div class="page active-page" id="page-home">
+    <div class="hero">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-bolt"></i> اتصال فائق السرعة عبر الألياف الضوئية</div>
+        <h1>مرحباً بك في <span>فايبر لنك</span></h1>
+        <p><strong>ما نوع الخدمة التي ترغب بالاشتراك بها؟</strong><br>اختر نوع الخدمة المناسبة لك واستعرض الباقات والأسعار</p>
+      </div>
+      <div class="hero-visual hero-photo">
+        <img src="https://www.att.com/scmsassets/sales/uf/2022/animation-tiles/q4/1326633-Animated-Multi-Tile-installation-retina.png" alt="فني يركب توصيلات الإنترنت بالألياف الضوئية" loading="eager" fetchpriority="high" decoding="async" width="900" height="650">
+        <span class="photo-tag"><i class="fas fa-signal"></i> اتصال أسرع.. عالم أقرب</span>
+      </div>
+    </div>
+    <section class="real-photos" aria-label="صور من عالم الإنترنت والألياف الضوئية">
+      <div class="photos-heading">
+        <div><span>من عالم فايبر لنك</span><h2>تقنية حقيقية.. اتصال يعتمد عليه</h2></div>
+        <p>صور حقيقية للبنية التحتية وأجهزة الاتصال وخدمات الإنترنت</p>
+      </div>
+      <div class="photos-grid">
+        <figure class="photo-card">
+          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=850&q=62" alt="كابلات ألياف ضوئية داخل مركز بيانات" loading="lazy" decoding="async" width="850" height="560">
+          <figcaption><strong>بنية تحتية متطورة</strong><span>شبكات ألياف ضوئية عالية الاعتمادية</span></figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=850&q=62" alt="جهاز راوتر واي فاي منزلي" loading="lazy" decoding="async" width="850" height="560">
+          <figcaption><strong>إنترنت منزلي</strong><span>تغطية لاسلكية لتجربة استخدام أفضل</span></figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=65" alt="فني يعمل على تمديد كابل الألياف الضوئية" loading="lazy" decoding="async" width="850" height="560">
+          <figcaption><strong>تركيب احترافي</strong><span>تنفيذ وتمديد شبكات الفايبر</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="card">
+      <div class="card-header"><i class="fas fa-list"></i><h2>أنواع الخدمات <small>اختر نوع الخدمة</small></h2></div>
+      <div class="services-grid">
+        <div class="service-card" onclick="goToService('home_plans')"><i class="fas fa-home"></i><h3>منزل</h3><p>باقات منزلية بسرعات متنوعة</p></div>
+        <div class="service-card" onclick="goToService('university')"><i class="fas fa-graduation-cap"></i><h3>جامعة</h3><p>سرعة حسب الطلب بالميغابت</p></div>
+        <div class="service-card" onclick="goToService('residential')"><i class="fas fa-city"></i><h3>مجمع سكني</h3><p>حلول متكاملة للمجمعات</p></div>
+        <div class="service-card" onclick="goToService('hospital')"><i class="fas fa-hospital"></i><h3>مستشفى</h3><p>خط واحد بسرعة +400 ميغابت</p></div>
+        <div class="service-card" onclick="goToService('medical')"><i class="fas fa-clinic-medical"></i><h3>مجمع طبي</h3><p>تجهيز كامل بنظام Hotspot</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="page-home_plans">
+    <div class="card">
+      <div class="card-header"><i class="fas fa-home"></i><h2>اشتراكات المنازل <small>اختر الباقة المناسبة</small></h2></div>
+      <div class="plans-grid" id="homePlansGrid"></div>
+    </div>
+  </div>
+
+  <div class="page" id="page-residential">
+    <div class="card">
+      <div class="card-header"><i class="fas fa-city"></i><h2>المجمعات السكنية <small>اختر الباقة المناسبة</small></h2></div>
+      <div class="plans-grid" id="residentialPlansGrid"></div>
+    </div>
+  </div>
+
+  <div class="page" id="page-university">
+    <div class="card">
+      <div class="card-header"><i class="fas fa-graduation-cap"></i><h2>اشتراكات الجامعات <small>حدد السرعة المطلوبة</small></h2></div>
+      <div class="slider-box">
+        <label style="font-weight:800;font-size:1rem;color:var(--navy)">السرعة المطلوبة (ميغابت):</label>
+        <input type="range" id="uniSlider" min="1" max="100" value="10" oninput="updateUniSlider()">
+        <div class="slider-values">
+          <div>السرعة: <span class="val" id="uniSpeed">10</span> ميغابت</div>
+          <div>السعر: <span class="val" id="uniPrice">350,000</span> دينار</div>
+        </div>
+        <p style="font-size:.85rem;color:var(--gray);margin-top:.5rem"><i class="fas fa-info-circle"></i> كل 1 ميغابت = <span id="uniRateLabel">35,000</span> دينار عراقي</p>
+      </div>
+      <form onsubmit="submitUniversity(event)" class="form-grid">
+        <div class="form-group"><label><i class="fas fa-user"></i> الاسم الكامل *</label><input type="text" id="uniName" required></div>
+        <div class="form-group"><label><i class="fas fa-university"></i> اسم الجامعة *</label><input type="text" id="uniCollege" required></div>
+        <div class="form-group full-width"><label><i class="fas fa-phone"></i> رقم الهاتف *</label><input type="tel" id="uniPhone" required></div>
+        <div class="form-actions"><button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> إرسال طلب الاشتراك</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="page" id="page-hospital">
+    <div class="card">
+      <div class="card-header"><i class="fas fa-hospital"></i><h2>اشتراكات المستشفيات</h2></div>
+      <div class="plans-grid">
+        <div class="plan-card featured" style="grid-column:1/-1;max-width:500px;margin:0 auto">
+          <div class="plan-icon"><i class="fas fa-hospital"></i></div>
+          <div class="plan-speed">+400 <small>ميغابت</small></div>
+          <div class="plan-price"><span id="hospPriceLabel">250,000</span> <small>دينار عراقي</small></div>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> خط إنترنت واحد بنظام Per User</li>
+            <li><i class="fas fa-check-circle"></i> تجهيز المستشفى بالكامل بخط واحد</li>
+            <li><i class="fas fa-check-circle"></i> تفعيل نظام Hotspot لجميع الأقسام</li>
+            <li><i class="fas fa-check-circle"></i> دعم فني مخصص</li>
+          </ul>
+        </div>
+      </div>
+      <form onsubmit="submitHospital(event)" class="form-grid mt-3">
+        <div class="form-group"><label><i class="fas fa-user"></i> اسم المسؤول *</label><input type="text" id="hospName" required></div>
+        <div class="form-group"><label><i class="fas fa-phone"></i> رقم الهاتف *</label><input type="tel" id="hospPhone" required></div>
+        <div class="form-group full-width"><label><i class="fas fa-hospital"></i> اسم المستشفى *</label><input type="text" id="hospHospital" required></div>
+        <div class="form-actions"><button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> إرسال طلب الاشتراك</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="page" id="page-medical">
+    <div class="card">
+      <div class="card-header"><i class="fas fa-clinic-medical"></i><h2>المجمعات الطبية</h2></div>
+      <div class="plans-grid">
+        <div class="plan-card featured" style="grid-column:1/-1;max-width:600px;margin:0 auto">
+          <div class="plan-icon"><i class="fas fa-clinic-medical"></i></div>
+          <div class="plan-speed">+400 <small>ميغابت</small></div>
+          <div class="plan-price"><span id="medMinLabel">250,000</span> - <span id="medMaxLabel">650,000</span> <small>دينار</small></div>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> خط إنترنت واحد بسرعة +400 ميغابت</li>
+            <li><i class="fas fa-check-circle"></i> تجهيز المجمع الطبي بالكامل بخط واحد</li>
+            <li><i class="fas fa-check-circle"></i> نظام Hotspot لجميع المستخدمين</li>
+            <li><i class="fas fa-check-circle"></i> السعر يحدده المدير حسب حجم الخدمة</li>
+          </ul>
+        </div>
+      </div>
+      <form onsubmit="submitMedical(event)" class="form-grid mt-3">
+        <div class="form-group"><label><i class="fas fa-user"></i> اسم صاحب الطلب *</label><input type="text" id="medName" required></div>
+        <div class="form-group"><label><i class="fas fa-phone"></i> رقم الهاتف *</label><input type="tel" id="medPhone" required></div>
+        <div class="form-group full-width"><label><i class="fas fa-clinic-medical"></i> اسم المجمع الطبي *</label><input type="text" id="medCenter" required></div>
+        <div class="form-group full-width"><label><i class="fas fa-info-circle"></i> حجم الخدمة المطلوبة</label><textarea id="medNotes" placeholder="اذكر تفاصيل حجم الخدمة (عدد العيادات، الطوابق، إلخ)"></textarea></div>
+        <div class="form-actions"><button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> إرسال الطلب</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="page" id="page-subscribe">
+    <div class="card">
+      <div class="card-header"><i class="fas fa-file-signature"></i><h2 id="subscribeTitle">طلب اشتراك</h2></div>
+      <div id="subscribeAlert"></div>
+      <form id="subscribeForm" onsubmit="submitPlanOrder(event)">
+        <div class="form-grid">
+          <input type="hidden" id="ordPlanService">
+          <input type="hidden" id="ordPlanType">
+          <input type="hidden" id="ordPlanSpeed">
+          <input type="hidden" id="ordPlanPrice">
+          <div class="form-group"><label><i class="fas fa-user"></i> الاسم الكامل *</label><input type="text" id="ordName" required></div>
+          <div class="form-group"><label><i class="fas fa-phone"></i> رقم الهاتف للتواصل *</label><input type="tel" id="ordPhone" required></div>
+          <div class="form-group full-width" id="ordAddressGroup"><label><i class="fas fa-map-marker-alt"></i> <span id="ordAddressLabel">العنوان بالتفصيل *</span></label><input type="text" id="ordAddress" required></div>
+          <div class="form-group full-width" id="ordUnitsGroup" style="display:none"><label><i class="fas fa-building"></i> عدد الوحدات السكنية *</label><input type="number" id="ordUnits" min="1"></div>
+          <div class="form-group full-width"><label><i class="fas fa-list"></i> مميزات الاشتراك</label>
+            <div style="background:linear-gradient(135deg,#f0f6ff,#eefbfd);padding:1rem;border-radius:10px;font-size:.9rem;border:1px solid rgba(6,182,212,.15)">
+              <div><i class="fas fa-check-circle" style="color:var(--green)"></i> مشاهدة الأفلام والمسلسلات عبر سينمانا</div>
+              <div><i class="fas fa-check-circle" style="color:var(--green)"></i> تطبيق فودو</div>
+              <div><i class="fas fa-check-circle" style="color:var(--green)"></i> تطبيق شاشتي</div>
+              <div><i class="fas fa-check-circle" style="color:var(--green)"></i> تطبيق خاص لمشاهدة المباريات الرياضية</div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
+            <button type="button" class="btn btn-secondary" onclick="showPage('home')">رجوع</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="page" id="page-contact">
+    <div class="card">
+      <div class="card-header"><i class="fas fa-headset"></i><h2>اتصل بنا</h2></div>
+      <div class="stats-grid">
+        <a href="tel:07763607858" class="stat-item" style="cursor:pointer"><i class="fas fa-phone-alt"></i><div class="number" style="font-size:1rem">07763607858</div><div class="label">اتصال مباشر</div></a>
+        <a href="https://wa.me/9647763607858" target="_blank" class="stat-item" style="cursor:pointer"><i class="fab fa-whatsapp" style="color:var(--green)"></i><div class="number" style="font-size:1rem">واتساب</div><div class="label">محادثة فورية</div></a>
+        <div class="stat-item"><i class="fas fa-globe"></i><div class="number" style="font-size:1rem">fieberlink.net</div><div class="label">الموقع الرسمي</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="page-login">
+    <div class="login-box">
+      <div class="card">
+        <div class="login-logo">
+          <div class="logo-icon"><i class="fas fa-wifi"></i></div>
+          <h2 style="color:var(--navy)">FIBER<span style="color:var(--cyan)">LINK</span></h2>
+          <p style="color:var(--gray)">تسجيل دخول المشتركين</p>
+        </div>
+        <div id="loginAlert"></div>
+        <form onsubmit="handleLogin(event, 'subscriber')">
+          <div class="form-group mb-2"><label><i class="fas fa-user"></i> اسم المستخدم</label><input type="text" id="loginUser" required></div>
+          <div class="form-group mb-2"><label><i class="fas fa-lock"></i> كلمة المرور</label><input type="password" id="loginPass" required></div>
+          <button type="submit" class="btn btn-primary w-100"><i class="fas fa-sign-in-alt"></i> دخول</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="page-adminLogin">
+    <div class="login-box">
+      <div class="card" style="border-top:4px solid var(--gold)">
+        <div class="login-logo">
+          <div class="logo-icon" style="background:linear-gradient(135deg,var(--gold),var(--gold-light));box-shadow:0 8px 20px rgba(245,179,1,.4)"><i class="fas fa-shield-halved" style="color:#fff"></i></div>
+          <h2 style="color:var(--navy)">لوحة تحكم المدير</h2>
+          <p style="color:var(--gray)">دخول مخصص للمدير فقط</p>
+        </div>
+        <div id="adminLoginAlert"></div>
+        <form onsubmit="handleLogin(event, 'admin')" autocomplete="off">
+          <div class="form-group mb-2"><label><i class="fas fa-user"></i> اسم المستخدم</label><input type="text" id="adminUser" required autocomplete="off" placeholder="أدخل اسم المستخدم"></div>
+          <div class="form-group mb-2"><label><i class="fas fa-lock"></i> كلمة المرور</label><input type="password" id="adminPass" required autocomplete="new-password" placeholder="أدخل كلمة المرور"></div>
+          <button type="submit" class="btn btn-gold w-100"><i class="fas fa-shield-halved"></i> دخول المدير</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="page-subDashboard">
+    <div class="dashboard-grid">
+      <aside class="dashboard-sidebar">
+        <div class="user-info">
+          <div class="avatar"><i class="fas fa-user"></i></div>
+          <h4 id="sdName">المشترك</h4>
+          <p id="sdRole">مشترك</p>
+        </div>
+        <ul class="menu">
+          <li><button class="active" data-section="sd-overview"><i class="fas fa-chart-pie"></i> نظرة عامة</button></li>
+          <li><button data-section="sd-info"><i class="fas fa-id-card"></i> بياناتي</button></li>
+          <li><button data-section="sd-renew"><i class="fas fa-sync"></i> طلب تجديد</button></li>
+          <li><button onclick="logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button></li>
+        </ul>
+      </aside>
+      <div class="dashboard-content">
+        <div class="section active-section" id="section-sd-overview">
+          <h3 class="mb-2"><i class="fas fa-chart-pie" style="color:var(--blue)"></i> نظرة عامة</h3>
+          <div class="stats-grid" id="sdStats"></div>
+        </div>
+        <div class="section" id="section-sd-info">
+          <h3 class="mb-2"><i class="fas fa-id-card" style="color:var(--blue)"></i> بياناتي</h3>
+          <div class="table-wrapper"><table><tbody id="sdInfoTable"></tbody></table></div>
+        </div>
+        <div class="section" id="section-sd-renew">
+          <h3 class="mb-2"><i class="fas fa-sync" style="color:var(--blue)"></i> طلب تجديد الاشتراك</h3>
+          <p class="mb-2">اضغط الزر لإرسال طلب التجديد عبر واتساب للإدارة مع رسالة جاهزة.</p>
+          <button class="btn btn-whatsapp w-100" onclick="requestRenewal()"><i class="fab fa-whatsapp"></i> طلب تجديد الاشتراك</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="page-adminDashboard">
+    <div class="dashboard-grid">
+      <aside class="dashboard-sidebar">
+        <div class="user-info">
+          <div class="avatar" style="background:linear-gradient(135deg,var(--gold),var(--gold-light))"><i class="fas fa-shield-halved" style="color:#fff"></i></div>
+          <h4>المدير</h4>
+          <p>Admin</p>
+        </div>
+        <ul class="menu" id="adminMenu">
+          <li><button class="active" data-section="ad-overview"><i class="fas fa-chart-pie"></i> نظرة عامة</button></li>
+          <li><button data-section="ad-requests"><i class="fas fa-inbox"></i> الطلبات <span class="badge badge-danger" id="reqCount" style="display:none">0</span></button></li>
+          <li><button data-section="ad-subscribers"><i class="fas fa-users"></i> المشتركين</button></li>
+          <li><button data-section="ad-pricing"><i class="fas fa-tags"></i> الأسعار</button></li>
+          <li><button onclick="logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button></li>
+        </ul>
+      </aside>
+      <div class="dashboard-content">
+        <div class="section active-section" id="section-ad-overview">
+          <h3 class="mb-2"><i class="fas fa-chart-pie" style="color:var(--blue)"></i> نظرة عامة</h3>
+          <div class="stats-grid" id="adminStats"></div>
+          <h4 class="mt-3 mb-1"><i class="fas fa-clock" style="color:var(--gold)"></i> اشتراكات ستنتهي قريباً</h4>
+          <div class="table-wrapper"><table><thead><tr><th>الاسم</th><th>النوع</th><th>تاريخ الانتهاء</th><th>الأيام المتبقية</th></tr></thead><tbody id="expiringTable"></tbody></table></div>
+        </div>
+        <div class="section" id="section-ad-requests">
+          <h3 class="mb-2"><i class="fas fa-inbox" style="color:var(--blue)"></i> طلبات الاشتراك</h3>
+          <div class="table-wrapper"><table><thead><tr><th>التاريخ</th><th>الاسم</th><th>النوع</th><th>الهاتف</th><th>التفاصيل</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="requestsTable"></tbody></table></div>
+        </div>
+        <div class="section" id="section-ad-subscribers">
+          <h3 class="mb-2"><i class="fas fa-users" style="color:var(--blue)"></i> إدارة المشتركين</h3>
+          <div class="d-flex gap-1 mb-2">
+            <input type="text" id="searchSub" placeholder="بحث بالاسم أو الهاتف..." style="flex:1;padding:.7rem;border:1.5px solid var(--gray-light);border-radius:10px;font-family:inherit" oninput="renderSubscribers()">
+          </div>
+          <div class="table-wrapper"><table><thead><tr><th>الاسم</th><th>النوع</th><th>السرعة</th><th>السعر</th><th>الانتهاء</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="subscribersTable"></tbody></table></div>
+        </div>
+        <div class="section" id="section-ad-pricing">
+          <h3 class="mb-2"><i class="fas fa-tags" style="color:var(--blue)"></i> إدارة الأسعار</h3>
+          <p style="color:var(--gray);font-size:.9rem">تعديل أسعار الباقات والسرعات وسعر الجامعات والمستشفيات.</p>
+          <div class="form-grid mt-2">
+            <div class="form-group"><label>سعر ميغابت الجامعات (دينار)</label><input type="number" id="priceUni"></div>
+            <div class="form-group"><label>سعر المستشفيات (دينار)</label><input type="number" id="priceHosp"></div>
+            <div class="form-group"><label>سعر المجمعات الطبية - الحد الأدنى</label><input type="number" id="priceMedMin"></div>
+            <div class="form-group"><label>سعر المجمعات الطبية - الحد الأعلى</label><input type="number" id="priceMedMax"></div>
+            <div class="form-actions"><button class="btn btn-primary" onclick="savePricing()"><i class="fas fa-save"></i> حفظ الأسعار</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h3><span>FIBER</span> LINK | فايبر لنك</h3>
+      <p>خدمات الإنترنت والاشتراكات المنزلية والتجارية. أفضل تجربة إنترنت مع دعم فني متميز.</p>
+    </div>
+    <div class="footer-links">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a onclick="showPage('home')">الرئيسية</a></li>
+        <li><a onclick="showPage('login')">تسجيل الدخول</a></li>
+        <li><a onclick="showPage('contact')">اتصل بنا</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>التواصل</h4>
+      <p><i class="fas fa-phone-alt"></i> <a href="tel:07763607858">07763607858</a></p>
+      <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/9647763607858" target="_blank">واتساب</a></p>
+      <p><i class="fas fa-globe"></i> <a href="https://fieberlink.net" target="_blank">fieberlink.net</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 <span>FIBER LINK</span> | فايبر لنك — جميع الحقوق محفوظة</div>
+</footer>
+
+<a href="https://wa.me/9647763607858" target="_blank" class="whatsapp-float" title="واتساب"><i class="fab fa-whatsapp"></i></a>
+
+<!-- Firebase SDK (Realtime Database) -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+// ==================== إعدادات Firebase ====================
+const firebaseConfig = {
+  apiKey: "AIzaSyDpaVNovn_7_ay_WKm7PaqTgRnkzpAGcGE",
+  authDomain: "test33-ab501.firebaseapp.com",
+  databaseURL: "https://test33-ab501-default-rtdb.firebaseio.com",
+  projectId: "test33-ab501",
+  storageBucket: "test33-ab501.firebasestorage.app",
+  messagingSenderId: "539712790457",
+  appId: "1:539712790457:web:5e0736a7aae79985d2e068",
+  measurementId: "G-ZXXCHB5367"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+// ==================== المتغيرات والثوابت ====================
+const COMPANY_WHATSAPP = "9647763607858";
+const COMPANY_NAME = "فايبر لنك | FIBER LINK";
+const ADMIN_USER = "admin";
+const ADMIN_PASS = "20033";
+const STORAGE_KEYS = {
+  REQUESTS: 'fiberlink_requests',
+  SUBSCRIBERS: 'fiberlink_subscribers',
+  PRICING: 'fiberlink_pricing',
+  SESSION: 'fiberlink_session'
+};
+
+let currentUser = null;
+let currentRole = null;
+let cachedSubscribers = [];
+let cachedRequests = [];
+let isSyncing = false;
+
+// ==================== دوال مساعدة للتخزين السحابي ====================
+function normalize(str) {
+  if(!str) return '';
+  return String(str).trim().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+}
+
+function loadData(key, fallback=[]) {
+  try { return JSON.parse(localStorage.getItem(key)) || fallback; }
+  catch(e) { return fallback; }
+}
+
+function saveData(key, data) {
+  localStorage.setItem(key, JSON.stringify(data));
+  // مزامنة مع Firebase Realtime Database
+  try {
+    set(ref(db, key), data).catch(err => console.error("Firebase Error:", err));
+  } catch(err) {
+    console.error("Firebase Error:", err);
+  }
+}
+
+// الاستماع للتغييرات من السحابة (Realtime)
+function listenToCloudChanges() {
+  // مزامنة الطلبات
+  onValue(ref(db, STORAGE_KEYS.REQUESTS), (snapshot) => {
+    const data = snapshot.val();
+    if (data !== null) {
+      localStorage.setItem(STORAGE_KEYS.REQUESTS, JSON.stringify(data));
+      cachedRequests = data;
+      if (currentRole === 'admin') {
+        renderAdminOverview();
+        renderRequests();
+        updateReqBadge();
+      }
+    }
+  });
+
+  // مزامنة المشتركين
+  onValue(ref(db, STORAGE_KEYS.SUBSCRIBERS), (snapshot) => {
+    const data = snapshot.val();
+    if (data !== null) {
+      localStorage.setItem(STORAGE_KEYS.SUBSCRIBERS, JSON.stringify(data));
+      cachedSubscribers = data;
+      if (currentRole === 'admin') {
+        renderAdminOverview();
+        renderSubscribers();
+      } else if (currentRole === 'subscriber') {
+        loadSubscriberDashboard();
+      }
+    }
+  });
+
+  // مزامنة الأسعار
+  onValue(ref(db, STORAGE_KEYS.PRICING), (snapshot) => {
+    const data = snapshot.val();
+    if (data !== null) {
+      localStorage.setItem(STORAGE_KEYS.PRICING, JSON.stringify(data));
+      applyPricingToUI(data);
+    }
+  });
+}
+
+// ==================== تهيئة الأسعار ====================
+function initPricing() {
+  let p = loadData(STORAGE_KEYS.PRICING, null);
+  if(!p) {
+    p = { uniPerMbps: 35000, hospital: 250000, medicalMin: 250000, medicalMax: 650000 };
+    saveData(STORAGE_KEYS.PRICING, p);
+  }
+  applyPricingToUI(p);
+}
+
+function applyPricingToUI(p) {
+  if(!p) return;
+  if(document.getElementById('uniRateLabel')) document.getElementById('uniRateLabel').textContent = (p.uniPerMbps).toLocaleString('en-US');
+  if(document.getElementById('hospPriceLabel')) document.getElementById('hospPriceLabel').textContent = (p.hospital).toLocaleString('en-US');
+  if(document.getElementById('medMinLabel')) document.getElementById('medMinLabel').textContent = (p.medicalMin).toLocaleString('en-US');
+  if(document.getElementById('medMaxLabel')) document.getElementById('medMaxLabel').textContent = (p.medicalMax).toLocaleString('en-US');
+  if(document.getElementById('priceUni')) {
+    document.getElementById('priceUni').value = p.uniPerMbps;
+    document.getElementById('priceHosp').value = p.hospital;
+    document.getElementById('priceMedMin').value = p.medicalMin;
+    document.getElementById('priceMedMax').value = p.medicalMax;
+  }
+  updateUniSlider();
+}
+
+// ==================== واجهة المستخدم ====================
+window.showAlert = (id, msg, type='success') => {
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.className = `alert alert-${type} show`;
+  el.textContent = msg;
+  setTimeout(()=>el.classList.remove('show'), 5000);
+};
+
+window.showPage = (id) => {
+  if(id === 'adminDashboard' && currentRole !== 'admin') id = 'adminLogin';
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active-page'));
+  const target = document.getElementById('page-'+id);
+  if(target) target.classList.add('active-page');
+  document.querySelectorAll('.nav-links button').forEach(b=>b.classList.toggle('active', b.dataset.page===id));
+  window.scrollTo({top:0, behavior:'smooth'});
+};
+
+window.goToService = (service) => {
+  showPage(service);
+  if(service==='home_plans') renderHomePlans();
+  if(service==='residential') renderResidentialPlans();
+  if(service==='university') updateUniSlider();
+};
+
+// اختصار لوحة المفاتيح لدخول المدير
+document.addEventListener('keydown', (event) => {
+  if(event.ctrlKey && event.altKey && event.key.toLowerCase() === 'a') {
+    event.preventDefault();
+    if(currentRole === 'admin') showPage('adminDashboard');
+    else showPage('adminLogin');
+  }
+});
+
+// ==================== الباقات ====================
+const HOME_PLANS = [
+  {speed:'45', price:'35,000', priceNum:35000},
+  {speed:'65', price:'45,000', priceNum:45000},
+  {speed:'75', price:'55,000', priceNum:55000},
+  {speed:'100',price:'65,000', priceNum:65000}
+];
+
+window.renderHomePlans = () => {
+  const grid = document.getElementById('homePlansGrid');
+  grid.innerHTML = HOME_PLANS.map(p=>`
+    <div class="plan-card">
+      <div class="plan-icon"><i class="fas fa-wifi"></i></div>
+      <div class="plan-speed">${p.speed} <small>ميغابت</small></div>
+      <div class="plan-price">${p.price} <small>دينار/شهر</small></div>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> سينمانا</li>
+        <li><i class="fas fa-check-circle"></i> فودو</li>
+        <li><i class="fas fa-check-circle"></i> شاشتي</li>
+        <li><i class="fas fa-check-circle"></i> مباريات رياضية</li>
+      </ul>
+      <button class="btn btn-primary" onclick="openOrderForm('home','منزل','${p.speed}','${p.price}')"><i class="fas fa-shopping-cart"></i> أريد الاشتراك</button>
+    </div>
+  `).join('');
+};
+
+window.renderResidentialPlans = () => {
+  const grid = document.getElementById('residentialPlansGrid');
+  grid.innerHTML = HOME_PLANS.map(p=>`
+    <div class="plan-card">
+      <div class="plan-icon"><i class="fas fa-city"></i></div>
+      <div class="plan-speed">${p.speed} <small>ميغابت</small></div>
+      <div class="plan-price">${p.price} <small>دينار/شهر</small></div>
+      <button class="btn btn-primary" onclick="openOrderForm('residential','مجمع سكني','${p.speed}','${p.price}')"><i class="fas fa-shopping-cart"></i> أريد الاشتراك</button>
+    </div>
+  `).join('');
+};
+
+window.openOrderForm = (service, type, speed, price) => {
+  document.getElementById('ordPlanService').value = service;
+  document.getElementById('ordPlanType').value = type;
+  document.getElementById('ordPlanSpeed').value = speed;
+  document.getElementById('ordPlanPrice').value = price;
+  document.getElementById('subscribeTitle').textContent = `طلب اشتراك - ${type} (${speed} ميغابت - ${price} دينار)`;
+  document.getElementById('ordAddressGroup').style.display = 'block';
+  document.getElementById('ordAddress').required = true;
+  document.getElementById('ordUnitsGroup').style.display = service==='residential' ? 'block' : 'none';
+  document.getElementById('ordUnits').required = service==='residential';
+  document.getElementById('ordAddressLabel').textContent = service==='residential' ? 'اسم المجمع السكني' : 'عنوان المنزل بالتفصيل';
+  showPage('subscribe');
+};
+
+window.updateUniSlider = () => {
+  const speed = parseInt(document.getElementById('uniSlider').value) || 1;
+  const pricing = loadData(STORAGE_KEYS.PRICING, {uniPerMbps:35000});
+  document.getElementById('uniSpeed').textContent = speed;
+  document.getElementById('uniPrice').textContent = (speed * pricing.uniPerMbps).toLocaleString('en-US');
+};
+
+// ==================== حفظ الطلبات ====================
+function saveRequest(data) {
+  const requests = loadData(STORAGE_KEYS.REQUESTS, []);
+  const newReq = {
+    id: 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2,8),
+    ...data,
+    status: 'pending',
+    createdAt: new Date().toISOString()
+  };
+  requests.unshift(newReq);
+  saveData(STORAGE_KEYS.REQUESTS, requests);
+  return newReq;
+}
+
+window.submitPlanOrder = (e) => {
+  e.preventDefault();
+  const service = document.getElementById('ordPlanService').value;
+  const data = {
+    service,
+    planType: document.getElementById('ordPlanType').value,
+    speed: document.getElementById('ordPlanSpeed').value,
+    price: document.getElementById('ordPlanPrice').value,
+    name: document.getElementById('ordName').value.trim(),
+    phone: document.getElementById('ordPhone').value.trim(),
+    address: document.getElementById('ordAddress').value.trim()
+  };
+  if(service === 'residential') {
+    data.units = document.getElementById('ordUnits').value;
+    data.centerName = data.address;
+  }
+  saveRequest(data);
+  showAlert('subscribeAlert', '✅ تم إرسال طلبك بنجاح! سيتم التواصل معك قريباً.', 'success');
+  document.getElementById('subscribeForm').reset();
+  setTimeout(()=>showPage('home'), 2000);
+};
+
+window.submitUniversity = (e) => {
+  e.preventDefault();
+  const speed = parseInt(document.getElementById('uniSlider').value);
+  const pricing = loadData(STORAGE_KEYS.PRICING, {uniPerMbps:35000});
+  saveRequest({
+    service: 'university',
+    planType: 'جامعة',
+    speed: speed + ' ميغابت',
+    price: (speed * pricing.uniPerMbps).toLocaleString('en-US'),
+    name: document.getElementById('uniName').value.trim(),
+    phone: document.getElementById('uniPhone').value.trim(),
+    centerName: document.getElementById('uniCollege').value.trim()
+  });
+  alert('✅ تم إرسال طلب الجامعة بنجاح!');
+  e.target.reset();
+  showPage('home');
+};
+
+window.submitHospital = (e) => {
+  e.preventDefault();
+  const pricing = loadData(STORAGE_KEYS.PRICING, {hospital:250000});
+  saveRequest({
+    service: 'hospital',
+    planType: 'مستشفى',
+    speed: '+400 ميغابت',
+    price: pricing.hospital.toLocaleString('en-US'),
+    name: document.getElementById('hospName').value.trim(),
+    phone: document.getElementById('hospPhone').value.trim(),
+    centerName: document.getElementById('hospHospital').value.trim()
+  });
+  alert('✅ تم إرسال طلب المستشفى بنجاح!');
+  e.target.reset();
+  showPage('home');
+};
+
+window.submitMedical = (e) => {
+  e.preventDefault();
+  saveRequest({
+    service: 'medical',
+    planType: 'مجمع طبي',
+    speed: '+400 ميغابت',
+    price: 'يحدده المدير',
+    name: document.getElementById('medName').value.trim(),
+    phone: document.getElementById('medPhone').value.trim(),
+    centerName: document.getElementById('medCenter').value.trim(),
+    notes: document.getElementById('medNotes').value.trim()
+  });
+  alert('✅ تم إرسال طلب المجمع الطبي بنجاح!');
+  e.target.reset();
+  showPage('home');
+};
+
+// ==================== تسجيل الدخول ====================
+window.handleLogin = (e, type) => {
+  e.preventDefault();
+
+  if(type === 'admin') {
+    const uRaw = document.getElementById('adminUser').value;
+    const pRaw = document.getElementById('adminPass').value;
+    const u = normalize(uRaw).toLowerCase();
+    const p = normalize(pRaw);
+
+    if(u === ADMIN_USER.toLowerCase() && p === ADMIN_PASS) {
+      currentUser = { username: 'admin', role: 'admin' };
+      currentRole = 'admin';
+      saveData(STORAGE_KEYS.SESSION, currentUser);
+      updateNav();
+      showAlert('adminLoginAlert', '✅ تم تسجيل الدخول بنجاح', 'success');
+      setTimeout(() => {
+        showPage('adminDashboard');
+        loadAdminData();
+      }, 500);
+    } else {
+      let reason = '';
+      if(u !== ADMIN_USER.toLowerCase() && p !== ADMIN_PASS) reason = 'اسم المستخدم وكلمة المرور غير صحيحين';
+      else if(u !== ADMIN_USER.toLowerCase()) reason = 'اسم المستخدم غير صحيح';
+      else reason = 'كلمة المرور غير صحيحة';
+      showAlert('adminLoginAlert', '❌ ' + reason, 'danger');
+      document.getElementById('adminPass').value = '';
+    }
+    return;
+  }
+
+  const u = normalize(document.getElementById('loginUser').value);
+  const p = normalize(document.getElementById('loginPass').value);
+  const subs = loadData(STORAGE_KEYS.SUBSCRIBERS, []);
+  const sub = subs.find(s => s.username === u && s.password === p);
+
+  if(sub) {
+    currentUser = { username: sub.username, role: 'subscriber', subId: sub.id };
+    currentRole = 'subscriber';
+    saveData(STORAGE_KEYS.SESSION, currentUser);
+    updateNav();
+    showAlert('loginAlert', '✅ تم تسجيل الدخول', 'success');
+    setTimeout(() => {
+      showPage('subDashboard');
+      loadSubscriberDashboard();
+    }, 500);
+  } else {
+    showAlert('loginAlert', '❌ اسم المستخدم أو كلمة المرور غير صحيحة', 'danger');
+  }
+};
+
+// ==================== تسجيل الخروج ====================
+window.logout = () => {
+  localStorage.removeItem(STORAGE_KEYS.SESSION);
+  currentUser = null; currentRole = null;
+  updateNav();
+  showPage('home');
+  alert('تم تسجيل الخروج بنجاح');
+};
+
+function updateNav() {
+  const logged = !!currentUser;
+  document.getElementById('btnLogin').style.display = logged ? 'none' : 'flex';
+  document.getElementById('btnLogout').style.display = logged ? 'flex' : 'none';
+}
+
+// ==================== لوحة المشترك ====================
+function loadSubscriberDashboard() {
+  const subs = loadData(STORAGE_KEYS.SUBSCRIBERS, []);
+  const sub = subs.find(s => s.id === currentUser.subId);
+  if(!sub) {
+    document.getElementById('sdStats').innerHTML = '<div class="alert alert-danger show">لم يتم ربط حسابك بأي اشتراك.</div>';
+    return;
+  }
+  const end = sub.endDate ? new Date(sub.endDate) : null;
+  const now = new Date();
+  const daysLeft = end ? Math.max(0, Math.ceil((end - now)/(1000*60*60*24))) : 0;
+  const active = end && end > now && sub.status === 'active';
+  document.getElementById('sdName').textContent = sub.name;
+  document.getElementById('sdStats').innerHTML = `
+    <div class="stat-item"><i class="fas fa-user"></i><div class="number" style="font-size:1rem">${sub.name||'-'}</div><div class="label">الاسم</div></div>
+    <div class="stat-item"><i class="fas fa-box"></i><div class="number" style="font-size:1rem">${sub.planType||'-'}</div><div class="label">نوع الاشتراك</div></div>
+    <div class="stat-item"><i class="fas fa-tachometer-alt"></i><div class="number" style="font-size:1rem">${sub.speed||'-'}</div><div class="label">السرعة</div></div>
+    <div class="stat-item"><i class="fas fa-money-bill"></i><div class="number" style="font-size:1rem">${sub.price||'-'}</div><div class="label">السعر الشهري</div></div>
+    <div class="stat-item ${active?'success':'danger'}"><i class="fas fa-calendar-check"></i><div class="number" style="font-size:1rem">${daysLeft} يوم</div><div class="label">المتبقي</div></div>
+    <div class="stat-item ${active?'success':'danger'}"><i class="fas fa-${active?'check':'times'}-circle"></i><div class="number" style="font-size:1rem">${active?'فعال':'منتهي'}</div><div class="label">الحالة</div></div>
+  `;
+  document.getElementById('sdInfoTable').innerHTML = `
+    <tr><td><b>الاسم الكامل</b></td><td>${sub.name||'-'}</td></tr>
+    <tr><td><b>اسم المستخدم</b></td><td>${sub.username||'-'}</td></tr>
+    <tr><td><b>رقم الهاتف</b></td><td dir="ltr">${sub.phone||'-'}</td></tr>
+    <tr><td><b>نوع الاشتراك</b></td><td>${sub.planType||'-'}</td></tr>
+    <tr><td><b>السرعة</b></td><td>${sub.speed||'-'}</td></tr>
+    <tr><td><b>السعر الشهري</b></td><td>${sub.price||'-'} دينار</td></tr>
+    <tr><td><b>تاريخ التفعيل</b></td><td>${sub.startDate?new Date(sub.startDate).toLocaleDateString('ar-EG'):'-'}</td></tr>
+    <tr><td><b>تاريخ الانتهاء</b></td><td>${end?end.toLocaleDateString('ar-EG'):'-'}</td></tr>
+    <tr><td><b>الأيام المتبقية</b></td><td>${daysLeft} يوم</td></tr>
+    <tr><td><b>الحالة</b></td><td>${active?'<span class="badge badge-success">فعال</span>':'<span class="badge badge-danger">منتهي</span>'}</td></tr>
+  `;
+}
+
+window.requestRenewal = () => {
+  const subs = loadData(STORAGE_KEYS.SUBSCRIBERS, []);
+  const sub = subs.find(s => s.id === currentUser.subId);
+  if(!sub) return alert('لا يوجد اشتراك مرتبط بحسابك');
+  const end = sub.endDate ? new Date(sub.endDate).toLocaleDateString('ar-EG') : '-';
+  const msg = `مرحباً، أريد تجديد اشتراكي في ${COMPANY_NAME}.\n👤 الاسم: ${sub.name}\n📦 النوع: ${sub.planType}\n⚡ السرعة: ${sub.speed}\n💰 السعر: ${sub.price} دينار\n📅 تاريخ الانتهاء: ${end}\nأرجو التجديد.`;
+  window.open(`https://wa.me/${COMPANY_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+};
+
+// ==================== لوحة المدير ====================
+function loadAdminData() {
+  cachedRequests = loadData(STORAGE_KEYS.REQUESTS, []);
+  cachedSubscribers = loadData(STORAGE_KEYS.SUBSCRIBERS, []);
+  renderAdminOverview();
+  renderRequests();
+  renderSubscribers();
+  updateReqBadge();
+  const pricing = loadData(STORAGE_KEYS.PRICING, {uniPerMbps:35000,hospital:250000,medicalMin:250000,medicalMax:650000});
+  if(document.getElementById('priceUni')) {
+    document.getElementById('priceUni').value = pricing.uniPerMbps;
+    document.getElementById('priceHosp').value = pricing.hospital;
+    document.getElementById('priceMedMin').value = pricing.medicalMin;
+    document.getElementById('priceMedMax').value = pricing.medicalMax;
+  }
+}
+
+function updateReqBadge() {
+  const pending = cachedRequests.filter(r=>r.status==='pending').length;
+  const badge = document.getElementById('reqCount');
+  if(badge) {
+    badge.textContent = pending;
+    badge.style.display = pending ? 'inline-block' : 'none';
+  }
+}
+
+function renderAdminOverview() {
+  const now = new Date();
+  const active = cachedSubscribers.filter(s => {
+    const end = s.endDate ? new Date(s.endDate) : null;
+    return end && end > now && s.status==='active';
+  }).length;
+  const expired = cachedSubscribers.length - active;
+  const pending = cachedRequests.filter(r=>r.status==='pending').length;
+  const revenue = cachedSubscribers.reduce((sum,s)=>{
+    const p = parseInt((s.price||'0').toString().replace(/[^\d]/g,'')) || 0;
+    return sum + (s.status==='active'? p : 0);
+  },0);
+  const expiringSoon = cachedSubscribers.filter(s=>{
+    if(!s.endDate) return false;
+    const end = new Date(s.endDate);
+    const days = Math.ceil((end-now)/(1000*60*60*24));
+    return days>0 && days<=7;
+  });
+  
+  const statContainer = document.getElementById('adminStats');
+  if(statContainer) {
+    statContainer.innerHTML = `
+      <div class="stat-item"><i class="fas fa-users"></i><div class="number">${cachedSubscribers.length}</div><div class="label">إجمالي المشتركين</div></div>
+      <div class="stat-item success"><i class="fas fa-check-circle"></i><div class="number">${active}</div><div class="label">اشتراكات فعالة</div></div>
+      <div class="stat-item danger"><i class="fas fa-times-circle"></i><div class="number">${expired}</div><div class="label">اشتراكات منتهية</div></div>
+      <div class="stat-item warn"><i class="fas fa-inbox"></i><div class="number">${pending}</div><div class="label">طلبات جديدة</div></div>
+      <div class="stat-item"><i class="fas fa-money-bill-wave"></i><div class="number" style="font-size:1rem">${revenue.toLocaleString('en-US')}</div><div class="label">الإيرادات الشهرية</div></div>
+      <div class="stat-item warn"><i class="fas fa-clock"></i><div class="number">${expiringSoon.length}</div><div class="label">تنتهي قريباً</div></div>
+    `;
+  }
+
+  const expiringTable = document.getElementById('expiringTable');
+  if(expiringTable) {
+    expiringTable.innerHTML = expiringSoon.length ? expiringSoon.map(s=>{
+      const end = new Date(s.endDate);
+      const days = Math.ceil((end-now)/(1000*60*60*24));
+      return `<tr><td>${s.name}</td><td>${s.planType}</td><td>${end.toLocaleDateString('ar-EG')}</td><td><span class="badge badge-warning">${days} يوم</span></td></tr>`;
+    }).join('') : '<tr><td colspan="4" class="text-center" style="color:var(--gray)">لا توجد اشتراكات تنتهي قريباً</td></tr>';
+  }
+}
+
+function renderRequests() {
+  const tbody = document.getElementById('requestsTable');
+  if(!tbody) return;
+  if(!cachedRequests.length) {
+    tbody.innerHTML = '<tr><td colspan="7" class="text-center" style="color:var(--gray)">لا توجد طلبات</td></tr>';
+    return;
+  }
+  tbody.innerHTML = cachedRequests.map(r=>{
+    const date = r.createdAt ? new Date(r.createdAt).toLocaleDateString('ar-EG') : '-';
+    const statusBadge = r.status==='pending'?'<span class="badge badge-warning">معلق</span>':
+                        r.status==='approved'?'<span class="badge badge-success">مقبول</span>':
+                        r.status==='rejected'?'<span class="badge badge-danger">مرفوض</span>':'<span class="badge badge-info">-</span>';
+    const detail = r.centerName || r.address || (r.units? `وحدات: ${r.units}` : '') || '';
+    return `<tr>
+      <td>${date}</td>
+      <td>${r.name}</td>
+      <td>${r.planType}</td>
+      <td dir="ltr">${r.phone}</td>
+      <td style="font-size:.75rem">${detail}</td>
+      <td>${statusBadge}</td>
+      <td>
+        ${r.status==='pending'?`
+          <button class="btn btn-success btn-sm" onclick="approveRequest('${r.id}')" title="قبول"><i class="fas fa-check"></i></button>
+          <button class="btn btn-danger btn-sm" onclick="rejectRequest('${r.id}')" title="رفض"><i class="fas fa-times"></i></button>
+        `:`<span style="color:var(--gray);font-size:.75rem">تمت المراجعة</span>`}
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+window.approveRequest = (id) => {
+  const requests = loadData(STORAGE_KEYS.REQUESTS, []);
+  const r = requests.find(x=>x.id===id);
+  if(!r) return;
+  const username = prompt('اسم المستخدم للمشترك:', 'user' + Math.floor(Math.random()*9000+1000));
+  if(!username) return;
+  const password = prompt('كلمة المرور:', Math.random().toString(36).slice(2,8));
+  if(!password) return;
+  const days = parseInt(prompt('عدد أيام الاشتراك:', '30')) || 30;
+  const startDate = new Date();
+  const endDate = new Date(); endDate.setDate(endDate.getDate() + days);
+  const subs = loadData(STORAGE_KEYS.SUBSCRIBERS, []);
+  const newSub = {
+    id: 'sub_' + Date.now(),
+    username,
+    password,
+    name: r.name,
+    phone: r.phone,
+    email: '',
+    planType: r.planType,
+    speed: r.speed,
+    price: r.price,
+    centerName: r.centerName || r.address || '',
+    startDate: startDate.toISOString(),
+    endDate: endDate.toISOString(),
+    status: 'active',
+    createdAt: new Date().toISOString()
+  };
+  subs.push(newSub);
+  saveData(STORAGE_KEYS.SUBSCRIBERS, subs);
+  
+  r.status = 'approved';
+  r.approvedAt = new Date().toISOString();
+  saveData(STORAGE_KEYS.REQUESTS, requests);
+  
+  alert(`✅ تم إنشاء حساب المشترك:\n\n👤 اسم المستخدم: ${username}\n🔑 كلمة المرور: ${password}\n\nأبلغه بالبيانات لتسجيل الدخول.`);
+  loadAdminData();
+};
+
+window.rejectRequest = (id) => {
+  if(!confirm('رفض هذا الطلب؟')) return;
+  const requests = loadData(STORAGE_KEYS.REQUESTS, []);
+  const r = requests.find(x=>x.id===id);
+  if(!r) return;
+  r.status = 'rejected';
+  saveData(STORAGE_KEYS.REQUESTS, requests);
+  loadAdminData();
+};
+
+function renderSubscribers() {
+  const search = (document.getElementById('searchSub')?.value || '').toLowerCase().trim();
+  let subs = cachedSubscribers;
+  if(search) subs = subs.filter(s=>
+    (s.name||'').toLowerCase().includes(search) ||
+    (s.phone||'').includes(search) ||
+    (s.username||'').toLowerCase().includes(search)
+  );
+  const tbody = document.getElementById('subscribersTable');
+  if(!tbody) return;
+  if(!subs.length) {
+    tbody.innerHTML = '<tr><td colspan="7" class="text-center" style="color:var(--gray)">لا يوجد مشتركون</td></tr>';
+    return;
+  }
+  const now = new Date();
+  tbody.innerHTML = subs.map(s=>{
+    const end = s.endDate ? new Date(s.endDate) : null;
+    const active = end && end > now && s.status==='active';
+    return `<tr>
+      <td>${s.name}<br><small style="color:var(--gray)">${s.username||''}</small></td>
+      <td>${s.planType}</td>
+      <td>${s.speed}</td>
+      <td>${s.price}</td>
+      <td>${end?end.toLocaleDateString('ar-EG'):'-'}</td>
+      <td>${active?'<span class="badge badge-success">فعال</span>':'<span class="badge badge-danger">منتهي</span>'}</td>
+      <td>
+        <button class="btn btn-sm btn-primary" onclick="renewSubscriber('${s.id}')" title="تجديد"><i class="fas fa-sync"></i></button>
+        <button class="btn btn-sm btn-secondary" onclick="toggleSubscriber('${s.id}')" title="إيقاف/تفعيل"><i class="fas fa-power-off"></i></button>
+        <button class="btn btn-sm btn-danger" onclick="deleteSubscriber('${s.id}')" title="حذف"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+window.renewSubscriber = (id) => {
+  const days = parseInt(prompt('عدد أيام التجديد:', '30')) || 30;
+  const subs = loadData(STORAGE_KEYS.SUBSCRIBERS, []);
+  const s = subs.find(x=>x.id===id);
+  if(!s) return;
+  const newEnd = new Date();
+  const curEnd = s.endDate ? new Date(s.endDate) : null;
+  if(curEnd && curEnd > newEnd) newEnd.setTime(curEnd.getTime());
+  newEnd.setDate(newEnd.getDate() + days);
+  s.endDate = newEnd.toISOString();
+  s.status = 'active';
+  saveData(STORAGE_KEYS.SUBSCRIBERS, subs);
+  alert('✅ تم التجديد');
+  loadAdminData();
+};
+
+window.toggleSubscriber = (id) => {
+  const subs = loadData(STORAGE_KEYS.SUBSCRIBERS, []);
+  const s = subs.find(x=>x.id===id);
+  if(!s) return;
+  s.status = s.status==='active' ? 'paused' : 'active';
+  saveData(STORAGE_KEYS.SUBSCRIBERS, subs);
+  loadAdminData();
+};
+
+window.deleteSubscriber = (id) => {
+  if(!confirm('حذف المشترك نهائياً؟')) return;
+  let subs = loadData(STORAGE_KEYS.SUBSCRIBERS, []);
+  subs = subs.filter(x=>x.id!==id);
+  saveData(STORAGE_KEYS.SUBSCRIBERS, subs);
+  loadAdminData();
+};
+
+window.savePricing = () => {
+  const p = {
+    uniPerMbps: parseInt(document.getElementById('priceUni').value) || 35000,
+    hospital: parseInt(document.getElementById('priceHosp').value) || 250000,
+    medicalMin: parseInt(document.getElementById('priceMedMin').value) || 250000,
+    medicalMax: parseInt(document.getElementById('priceMedMax').value) || 650000
+  };
+  saveData(STORAGE_KEYS.PRICING, p);
+  applyPricingToUI(p);
+  alert('✅ تم حفظ الأسعار');
+};
+
+// ==================== التبديل بين الأقسام ====================
+document.querySelectorAll('.menu button[data-section]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const menu = btn.closest('.menu');
+    if(menu) menu.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const sectionId = 'section-' + btn.dataset.section;
+    const dashboardContent = btn.closest('.dashboard-grid').querySelector('.dashboard-content');
+
+    if(dashboardContent) {
+      dashboardContent.querySelectorAll('.section').forEach(s=>s.classList.remove('active-section'));
+      const targetSection = document.getElementById(sectionId);
+      if(targetSection) targetSection.classList.add('active-section');
+    }
+
+    if(['ad-overview','ad-requests','ad-subscribers'].includes(btn.dataset.section)) {
+      loadAdminData();
+    }
+  });
+});
+
+// ==================== التنقل ====================
+document.querySelectorAll('.nav-links button[data-page]').forEach(b=>{
+  b.addEventListener('click',()=>showPage(b.dataset.page));
+});
+
+// ==================== استعادة الجلسة ====================
+function restoreSession() {
+  const session = loadData(STORAGE_KEYS.SESSION, null);
+  if(session && (session.role === 'admin' || session.role === 'subscriber')) {
+    currentUser = session;
+    currentRole = session.role;
+    updateNav();
+    if(session.role === 'admin') {
+      showPage('adminDashboard');
+      loadAdminData();
+    } else {
+      showPage('subDashboard');
+      loadSubscriberDashboard();
+    }
+    return true;
+  }
+  return false;
+}
+
+// ==================== بدء التشغيل ====================
+window.addEventListener('DOMContentLoaded', () => {
+  listenToCloudChanges();
+  initPricing();
+  if(!restoreSession()) {
+    showPage('home');
+  }
+  updateNav();
+});
+</script>
+</body>
+</html>
